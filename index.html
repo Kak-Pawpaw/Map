@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KKN 5 Sragen Tengah - Future Vision</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/three@0.155.0/build/three.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js"></script>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* Futuristic Typography */
+.orbitron {
+  font-family: 'Orbitron', monospace;
+}
+
+/* Enhanced Neon Effects */
+.neon-cyan {
+  text-shadow:
+    0 0 10px rgba(0, 234, 255, 0.8),
+    0 0 20px rgba(0, 234, 255, 0.6),
+    0 0 30px rgba(0, 234, 255, 0.4),
+    0 0 40px rgba(0, 234, 255, 0.2);
+  color: #00eaff;
+}
+
+.neon-text {
+  animation: neonPulse 2s ease-in-out infinite;
+}
+
+@keyframes neonPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 10px rgba(0, 234, 255, 0.8),
+      0 0 20px rgba(0, 234, 255, 0.6),
+      0 0 30px rgba(0, 234, 255, 0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 15px rgba(0, 234, 255, 1),
+      0 0 30px rgba(0, 234, 255, 0.8),
+      0 0 45px rgba(0, 234, 255, 0.6);
+  }
+}
+
+/* HUD Elements */
+.hud-corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid #00eaff;
+  pointer-events: none;
+}
+
+.hud-corner.tl { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+.hud-corner.tr { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+.hud-corner.bl { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+.hud-corner.br { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+.hud-line {
+  height: 2px;
+  width: 100px;
+  background: linear-gradient(90deg, transparent, #00eaff, transparent);
+  box-shadow: 0 0 20px #00eaff;
+  animation: lineGlow 2s ease-in-out infinite;
+}
+
+@keyframes lineGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Grid Background */
+.grid-bg {
+  background-image: 
+    linear-gradient(rgba(0, 234, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 234, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { background-position: 0 0; }
+  100% { background-position: 50px 50px; }
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(0, 15, 30, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 234, 255, 0.3);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 0 20px rgba(0, 234, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 234, 255, 0.6);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 234, 255, 0.2),
+    inset 0 0 30px rgba(0, 234, 255, 0.2);
+  transform: translateY(-5px);
+}
+
+/* Scan Line Effect */
+.scanline {
+  position: absolute;
+  width: 100%;
+  height: 100px;
+  background: linear-gradient(transparent, rgba(0, 234, 255, 0.1), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan {
+  0% { top: -100px; }
+  100% { top: 100%; }
+}
+
+/* Loading Animation */
+.loading-ring {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgba(0, 234, 255, 0.2);
+  border-top-color: #00eaff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Sequence Image */
+#sequence {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.7) contrast(1.2);
+}
+
+/* Data Display */
+.data-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: #00eaff;
+  font-family: 'Orbitron', monospace;
+}
+
+/* Responsive Typography */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem !important;
+  }
+  .section-title {
+    font-size: 2rem !important;
+  }
+}
+
+/* Button Styles */
+.btn-futuristic {
+  position: relative;
+  padding: 12px 30px;
+  background: transparent;
+  border: 2px solid #00eaff;
+  color: #00eaff;
+  font-family: 'Orbitron', monospace;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.btn-futuristic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 234, 255, 0.2);
+  transition: left 0.3s ease;
+}
+
+.btn-futuristic:hover::before {
+  left: 0;
+}
+
+.btn-futuristic:hover {
+  box-shadow: 0 0 20px rgba(0, 234, 255, 0.6);
+}
+
+/* Progress Bar */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, #00eaff, #00ff88);
+  box-shadow: 0 0 10px #00eaff;
+  z-index: 9999;
+  transition: width 0.1s ease;
+}
+
+/* Particle Effect Container */
+#particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating Animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Typing Effect */
+.typing-text {
+  overflow: hidden;
+  border-right: 2px solid #00eaff;
+  white-space: nowrap;
+  animation: typing 3.5s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+}
+
+.trailer-line,
+#smartDash{
+  transition: all 1s ease;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Particles Background -->
+<div id="particles"></div>
+
+<!-- ================================================= -->
+<!-- INTRO: AUTO-ZOOM FROM SPACE TO SRAGEN -->
+<!-- ================================================= -->
+<section id="introSection" class="h-screen w-full relative overflow-hidden">
+  <!-- 3D Earth Canvas -->
+  <canvas id="earthCanvas" class="absolute inset-0 z-0"></canvas>
+  
+  <!-- Scanline Effect -->
+  <div class="scanline"></div>
+  
+  <!-- HUD Corners -->
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+  
+  <!-- Loading Indicator -->
+  <div id="loadingIndicator" class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+    <div class="loading-ring"></div>
+    <p class="text-cyan-400 mt-4 text-center data-label">INITIALIZING...</p>
+  </div>
+  
+  <!-- Intro Content -->
+  <div id="introContent" class="absolute inset-0 flex flex-col items-center justify-center z-10 opacity-0">
+    <div class="data-label mb-4">MISSION TARGET</div>
+    <h1 class="hero-title text-4xl md:text-7xl font-bold neon-cyan orbitron text-center px-4">
+      KKN 5 SRAGEN TENGAH
+    </h1>
+    <p class="mt-6 text-cyan-300 text-sm md:text-base data-label tracking-widest">
+      COORDINATES: -7.4244° S, 111.0054° E
+    </p>
+    
+    <!-- Status Indicators -->
+    <div class="mt-8 flex gap-6 flex-wrap justify-center px-4">
+      <div class="glass-card px-4 py-2 rounded">
+        <div class="data-label text-xs">STATUS</div>
+        <div class="text-green-400 font-semibold">ACTIVE</div>
+      </div>
+      <div class="glass-card px-4 py-2 rounded">
+        <div class="data-label text-xs">ALTITUDE</div>
+        <div class="text-cyan-400 font-semibold" id="altitudeDisplay">35,786 KM</div>
+      </div>
+      <div class="glass-card px-4 py-2 rounded">
+        <div class="data-label text-xs">ZOOM</div>
+        <div class="text-cyan-400 font-semibold" id="zoomLevel">1x</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map Overlay (untuk zoom in effect) -->
+  <div id="mapOverlay" class="absolute inset-0 opacity-0 z-5">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/9/9f/Indonesia_satellite.png"
+         class="w-full h-full object-cover filter brightness-50"/>
+  </div>
+</section>
+
+
+<!-- ================================================= -->
+<!-- IMAGE SEQUENCE HERO WITH INTERACTIVE CONTENT -->
+<!-- ================================================= -->
+<section id="sequenceSection" class="relative h-screen w-full overflow-hidden">
+  
+  <!-- Background Sequence Image -->
+  <img id="sequence" 
+       src="images/sequence/ezgif-frame-001.jpg"
+       class="absolute inset-0 w-full h-full object-cover"
+       alt="Sragen Tengah"/>
+  
+  <!-- Dark Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/80"></div>
+  
+  <!-- Grid Pattern Overlay -->
+  <div class="absolute inset-0 grid-bg opacity-20"></div>
+  
+  <!-- HUD Elements -->
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+  <!-- Trailer Narrative Layer -->
+<div id="trailerLayer"
+  class="pointer-events-none absolute inset-0 flex items-center justify-center px-6">
+
+  <div class="max-w-4xl text-center">
+    
+    <h3 class="trailer-line text-2xl md:text-4xl font-bold text-white opacity-0 translate-y-10">
+      Di jantung Bumi Sukowati...
+    </h3>
+
+    <h3 class="trailer-line text-2xl md:text-4xl font-bold text-white mt-4 opacity-0 translate-y-10">
+      sebuah pusat kehidupan terus bergerak.
+    </h3>
+
+    <h3 class="trailer-line text-2xl md:text-4xl font-bold text-cyan-400 mt-4 opacity-0 translate-y-10">
+      Inilah Sragen Tengah.
+    </h3>
+
+  </div>
+</div>
+  
+  <!-- Main Content -->
+  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
+    
+    <!-- Location Badge -->
+    <div class="glass-card px-6 py-2 rounded-full mb-6">
+      <div class="data-label text-xs">LOCATION CONFIRMED</div>
+    </div>
+    
+    <!-- Main Title -->
+    <h2 id="heroTitle" class="text-5xl md:text-8xl font-black neon-cyan orbitron leading-tight">
+      SRAGEN<br/>TENGAH
+    </h2>
+    
+    <!-- Subtitle with Typing Effect -->
+    <p id="heroSub" class="mt-8 max-w-3xl text-gray-300 text-base md:text-xl font-light leading-relaxed px-4">
+      Pusat pemerintahan, ekonomi, dan ruang hidup masyarakat di jantung <span class="text-cyan-400 font-semibold">Bumi Sukowati</span>.
+    </p>
+    
+    <!-- Stats Grid -->
+    <div id="statsGrid" class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl px-4">
+      <div class="glass-card p-4 rounded-lg text-center">
+        <div class="text-3xl font-bold text-cyan-400">12</div>
+        <div class="data-label text-xs mt-1">KELURAHAN</div>
+      </div>
+      <div class="glass-card p-4 rounded-lg text-center">
+        <div class="text-3xl font-bold text-cyan-400">15K+</div>
+        <div class="data-label text-xs mt-1">PENDUDUK</div>
+      </div>
+      <div class="glass-card p-4 rounded-lg text-center">
+        <div class="text-3xl font-bold text-cyan-400">24/7</div>
+        <div class="data-label text-xs mt-1">LAYANAN</div>
+      </div>
+      <div class="glass-card p-4 rounded-lg text-center">
+        <div class="text-3xl font-bold text-cyan-400">100%</div>
+        <div class="data-label text-xs mt-1">DIGITAL</div>
+      </div>
+    </div>
+    <!-- Floating Smart Dashboard -->
+<div id="smartDash"
+  class="pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 w-full max-w-5xl px-6 opacity-0 translate-y-10">
+
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="glass-card p-4 rounded-lg">
+      <div class="text-cyan-400 font-bold">AKTIVITAS KOTA</div>
+      <div class="text-gray-400 text-sm">Mobilitas & layanan real-time.</div>
+    </div>
+
+    <div class="glass-card p-4 rounded-lg">
+      <div class="text-cyan-400 font-bold">PERTUMBUHAN</div>
+      <div class="text-gray-400 text-sm">Ekonomi lokal berkembang.</div>
+    </div>
+
+    <div class="glass-card p-4 rounded-lg">
+      <div class="text-cyan-400 font-bold">KONEKTIVITAS</div>
+      <div class="text-gray-400 text-sm">Digital & terintegrasi.</div>
+    </div>
+  </div>
+
+</div>
+    
+    <!-- Scroll Indicator -->
+    <div class="mt-16 text-sm text-cyan-400 animate-bounce data-label">
+      ↓ SCROLL TO EXPLORE ↓
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================= -->
+<!-- LOKASI STRATEGIS - Interactive Split View -->
+<!-- ================================================= -->
+<section class="min-h-screen flex items-center px-6 md:px-10 py-20 relative overflow-hidden">
+  <!-- Background Grid -->
+  <div class="absolute inset-0 grid-bg opacity-10"></div>
+  
+  <div class="grid md:grid-cols-2 gap-10 items-center max-w-7xl mx-auto relative z-10">
+    
+    <!-- Left Content -->
+    <div class="space-y-6">
+      <div class="hud-line"></div>
+      <div class="data-label">GEOGRAPHICAL ADVANTAGE</div>
+      <h3 class="text-4xl md:text-6xl font-bold neon-cyan orbitron">
+        Jantung<br/>Kota
+      </h3>
+      <p class="text-gray-300 leading-relaxed text-lg">
+        Sragen Tengah terletak di pusat aktivitas kabupaten. Berdekatan dengan <span class="text-cyan-400">Alun-Alun</span>, <span class="text-cyan-400">Taman Kridoanggo</span>, serta <span class="text-cyan-400">Masjid Raya Al Falah</span> sebagai landmark utama.
+      </p>
+      
+      <!-- Feature List -->
+      <div class="space-y-3 pt-4">
+        <div class="flex items-center gap-3 glass-card p-3 rounded-lg">
+          <div class="w-2 h-2 bg-cyan-400 rounded-full"></div>
+          <span class="text-gray-300">Akses transportasi 24/7</span>
+        </div>
+        <div class="flex items-center gap-3 glass-card p-3 rounded-lg">
+          <div class="w-2 h-2 bg-cyan-400 rounded-full"></div>
+          <span class="text-gray-300">Infrastruktur digital terkini</span>
+        </div>
+        <div class="flex items-center gap-3 glass-card p-3 rounded-lg">
+          <div class="w-2 h-2 bg-cyan-400 rounded-full"></div>
+          <span class="text-gray-300">Ruang publik terintegrasi</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Content - Info Card -->
+    <div class="glass-card p-8 md:p-12 rounded-2xl border-2 border-cyan-400/30 relative overflow-hidden group">
+      <!-- Animated Corner -->
+      <div class="absolute top-0 right-0 w-20 h-20 border-t-2 border-r-2 border-cyan-400"></div>
+      <div class="absolute bottom-0 left-0 w-20 h-20 border-b-2 border-l-2 border-cyan-400"></div>
+      
+      <div class="data-label mb-4">STRATEGIC LOCATION</div>
+      <h4 class="text-3xl md:text-4xl font-bold text-cyan-400 orbitron mb-4">
+        Pusat Administratif
+      </h4>
+      <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-6">
+        Menjadi titik temu layanan publik, perdagangan, dan kegiatan sosial masyarakat dengan aksesibilitas maksimal.
+      </p>
+      
+      <!-- Mini Stats -->
+      <div class="grid grid-cols-2 gap-4 pt-4 border-t border-cyan-400/20">
+        <div>
+          <div class="text-2xl font-bold text-cyan-400">5 KM</div>
+          <div class="text-xs text-gray-500">Radius Layanan</div>
+        </div>
+        <div>
+          <div class="text-2xl font-bold text-cyan-400">< 10 MIN</div>
+          <div class="text-xs text-gray-500">Waktu Tempuh</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================= -->
+<!-- POTENSI & KEUNGGULAN - Carousel Style -->
+<!-- ================================================= -->
+<section class="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden">
+  <!-- Animated Background -->
+  <div class="absolute inset-0 grid-bg opacity-10"></div>
+  <div class="scanline"></div>
+  
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="text-center mb-16">
+      <div class="hud-line mx-auto mb-6"></div>
+      <div class="data-label mb-4">COMPETITIVE ADVANTAGES</div>
+      <h3 class="text-4xl md:text-6xl font-bold neon-cyan orbitron mb-6">
+        Potensi &<br/>Keunggulan
+      </h3>
+      <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
+        Sragen Tengah berada di jalur strategis <span class="text-cyan-400 font-semibold">Solo–Surabaya</span>. 
+        Aktivitas ekonomi tumbuh dari perdagangan, kuliner, hingga layanan publik.
+      </p>
+    </div>
+    
+    <!-- Cards Grid -->
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      
+      <!-- Card 1: Ekonomi -->
+      <div class="glass-card p-8 rounded-xl hover:scale-105 transition-transform duration-300">
+        <div class="w-16 h-16 bg-cyan-400/20 rounded-full flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h4 class="text-2xl font-bold text-cyan-400 mb-3 orbitron">Ekonomi Dinamis</h4>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Pusat perdagangan dengan UMKM berkembang, pasar tradisional hingga modern retail terintegrasi.
+        </p>
+      </div>
+      
+      <!-- Card 2: Teknologi -->
+      <div class="glass-card p-8 rounded-xl hover:scale-105 transition-transform duration-300">
+        <div class="w-16 h-16 bg-cyan-400/20 rounded-full flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+          </svg>
+        </div>
+        <h4 class="text-2xl font-bold text-cyan-400 mb-3 orbitron">Digital Ready</h4>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Infrastruktur digital memadai, mendukung e-commerce, fintech, dan layanan publik online.
+        </p>
+      </div>
+      
+      <!-- Card 3: Kultur -->
+      <div class="glass-card p-8 rounded-xl hover:scale-105 transition-transform duration-300">
+        <div class="w-16 h-16 bg-cyan-400/20 rounded-full flex items-center justify-center mb-6">
+          <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+        </div>
+        <h4 class="text-2xl font-bold text-cyan-400 mb-3 orbitron">Sosial Aktif</h4>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Komunitas solid dengan kegiatan sosial, budaya, dan pemberdayaan masyarakat berkelanjutan.
+        </p>
+      </div>
+      
+    </div>
+    
+    <!-- Bottom Highlight -->
+    <div class="mt-16 glass-card p-8 rounded-xl text-center border border-cyan-400/40">
+      <p class="text-xl text-cyan-400 font-semibold orbitron">
+        "Wajah modern dari Bumi Sukowati yang adaptif terhadap perubahan zaman"
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================= -->
+<!-- VISI MISI - Timeline Style -->
+<!-- ================================================= -->
+<section class="min-h-screen flex items-center justify-center px-6 py-20 relative overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-10"></div>
+  
+  <div class="max-w-5xl mx-auto relative z-10">
+    
+    <div class="text-center mb-16">
+      <div class="hud-line mx-auto mb-6"></div>
+      <div class="data-label mb-4">FUTURE ROADMAP</div>
+      <h3 class="text-4xl md:text-6xl font-bold neon-cyan orbitron mb-6">
+        Visi & Misi
+      </h3>
+      <p class="text-gray-300 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto">
+        Mewujudkan kelurahan yang <span class="text-cyan-400 font-semibold">maju</span>, 
+        <span class="text-cyan-400 font-semibold">aktif</span>, serta 
+        <span class="text-cyan-400 font-semibold">adaptif</span> terhadap perkembangan teknologi dan ekonomi kreatif.
+      </p>
+    </div>
+
+    <!-- Mission Timeline -->
+    <div class="space-y-6 mt-12">
+      
+      <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-400 hover:border-cyan-300 transition-all">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-cyan-400 font-bold text-xl orbitron">01</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-cyan-400 mb-2">Penguatan Pelayanan Masyarakat</h4>
+            <p class="text-gray-400">
+              Meningkatkan kualitas layanan publik melalui digitalisasi dan responsivitas terhadap kebutuhan warga.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-400 hover:border-cyan-300 transition-all">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-cyan-400 font-bold text-xl orbitron">02</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-cyan-400 mb-2">Pengembangan Pusat Ekonomi Rakyat</h4>
+            <p class="text-gray-400">
+              Memberdayakan UMKM dan ekonomi kreatif untuk pertumbuhan ekonomi inklusif dan berkelanjutan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-400 hover:border-cyan-300 transition-all">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-cyan-400 font-bold text-xl orbitron">03</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-cyan-400 mb-2">Optimalisasi Ruang Publik</h4>
+            <p class="text-gray-400">
+              Menciptakan ruang publik yang nyaman, hijau, dan multifungsi untuk interaksi sosial masyarakat.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-xl border-l-4 border-cyan-400 hover:border-cyan-300 transition-all">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center flex-shrink-0">
+            <span class="text-cyan-400 font-bold text-xl orbitron">04</span>
+          </div>
+          <div>
+            <h4 class="text-xl font-bold text-cyan-400 mb-2">Kolaborasi Mahasiswa & Warga</h4>
+            <p class="text-gray-400">
+              Membangun sinergi antara akademisi, pemerintah, dan masyarakat untuk inovasi pembangunan.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Call to Action -->
+    <div class="mt-16 text-center">
+      <button class="btn-futuristic">
+        LIHAT PROGRAM LENGKAP
+      </button>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ================================================= -->
+<!-- FOOTER / CLOSING -->
+<!-- ================================================= -->
+<section class="min-h-screen flex items-center justify-center relative overflow-hidden px-6">
+  <div class="absolute inset-0 grid-bg opacity-20"></div>
+  <div class="scanline"></div>
+  
+  <!-- HUD Elements -->
+  <div class="hud-corner tl"></div>
+  <div class="hud-corner tr"></div>
+  <div class="hud-corner bl"></div>
+  <div class="hud-corner br"></div>
+  
+  <div class="text-center max-w-4xl relative z-10">
+    <div class="hud-line mx-auto mb-8"></div>
+    
+    <h3 class="text-3xl md:text-5xl neon-cyan text-center orbitron font-bold mb-8 leading-tight">
+      Bersama KKN 5,<br/>
+      Menuju Sragen Tengah<br/>
+      yang Lebih Progresif
+    </h3>
+    
+    <p class="text-gray-400 text-lg mb-12 max-w-2xl mx-auto">
+      Kolaborasi, Inovasi, dan Dedikasi untuk masa depan yang lebih cerah
+    </p>
+    
+    <!-- Footer Info -->
+    <div class="grid md:grid-cols-3 gap-6 mt-12">
+      <div class="glass-card p-6 rounded-lg">
+        <div class="data-label text-xs mb-2">CONTACT</div>
+        <p class="text-cyan-400">kkn5@sragen.ac.id</p>
+      </div>
+      <div class="glass-card p-6 rounded-lg">
+        <div class="data-label text-xs mb-2">LOCATION</div>
+        <p class="text-cyan-400">Sragen Tengah, Jawa Tengah</p>
+      </div>
+      <div class="glass-card p-6 rounded-lg">
+        <div class="data-label text-xs mb-2">YEAR</div>
+        <p class="text-cyan-400">2025</p>
+      </div>
+    </div>
+    
+    <!-- Copyright -->
+    <div class="mt-16 pt-8 border-t border-cyan-400/20">
+      <p class="text-gray-500 text-sm">
+        © 2025 KKN 5 Sragen Tengah. All rights reserved.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+<script>
+///////////////////////////////////////////////////////////
+// TRAILER CINEMATIC TEXT
+///////////////////////////////////////////////////////////
+
+const trailerTL = gsap.timeline({
+  scrollTrigger: {
+    trigger: "#sequenceSection",
+    start: "top top",
+    end: "+=2000",
+    scrub: true
+  }
+});
+
+// muncul satu-satu seperti film
+trailerTL
+  .to(".trailer-line:nth-child(1)", { opacity: 1, y: 0, duration: 1 })
+  .to(".trailer-line:nth-child(2)", { opacity: 1, y: 0, duration: 1 }, "+=0.3")
+  .to(".trailer-line:nth-child(3)", { opacity: 1, y: 0, duration: 1 }, "+=0.3")
+
+  // lalu dashboard naik
+  .to("#smartDash", { opacity: 1, y: 0, duration: 1 }, "+=0.5")
+
+  // kemudian perlahan menghilang lagi biar balik ke title
+  .to([".trailer-line", "#smartDash"], { opacity: 0, duration: 1 }, "+=1");
+
+trailerTL.to("#sequence", {
+  filter: "brightness(0.4) blur(4px)",
+  duration: 1
+}, 0);
+
+trailerTL.to("#sequence", {
+  filter: "brightness(0.7) blur(0px)",
+  duration: 1
+}, "+=2");
+
+window.addEventListener("DOMContentLoaded", () => {
+  gsap.registerPlugin(ScrollTrigger);
+
+  ///////////////////////////////////////////////////////////
+  // PROGRESS BAR
+  ///////////////////////////////////////////////////////////
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  ///////////////////////////////////////////////////////////
+  // 3D EARTH SETUP
+  ///////////////////////////////////////////////////////////
+  const canvas = document.getElementById("earthCanvas");
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(window.devicePixelRatio);
+
+  // Earth Geometry
+  const geometry = new THREE.SphereGeometry(2.5, 64, 64);
+  const textureLoader = new THREE.TextureLoader();
+  const earthTexture = textureLoader.load("https://threejs.org/examples/textures/land_ocean_ice_cloud_2048.jpg");
+  const material = new THREE.MeshBasicMaterial({ 
+    map: earthTexture,
+    transparent: true,
+    opacity: 1
+  });
+  const earth = new THREE.Mesh(geometry, material);
+  scene.add(earth);
+
+  // Atmospheric Glow
+  const glowGeometry = new THREE.SphereGeometry(2.6, 64, 64);
+  const glowMaterial = new THREE.MeshBasicMaterial({
+    color: 0x00eaff,
+    transparent: true,
+    opacity: 0.15,
+    side: THREE.BackSide
+  });
+  const glow = new THREE.Mesh(glowGeometry, glowMaterial);
+  scene.add(glow);
+
+  camera.position.z = 5;
+
+  // Animation Loop
+  function animate() {
+    requestAnimationFrame(animate);
+    earth.rotation.y += 0.001;
+    glow.rotation.y += 0.001;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // Responsive Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  ///////////////////////////////////////////////////////////
+  // AUTO ZOOM ANIMATION (GOOGLE EARTH STYLE)
+  ///////////////////////////////////////////////////////////
+  
+  // Hide loading after 2 seconds
+  setTimeout(() => {
+    gsap.to("#loadingIndicator", {
+      opacity: 0,
+      duration: 0.5,
+      onComplete: () => {
+        document.getElementById('loadingIndicator').style.display = 'none';
+      }
+    });
+    gsap.to("#introContent", {
+      opacity: 1,
+      duration: 1
+    });
+  }, 2000);
+
+  // Main Intro Timeline
+  const introTimeline = gsap.timeline({
+    defaults: { ease: "power2.inOut" }
+  });
+
+  // Phase 1: Rotate Earth (0-2s)
+  introTimeline.to(earth.rotation, {
+    y: Math.PI * 2,
+    duration: 3
+  }, 0);
+
+  // Phase 2: Zoom to Earth (2-4s)
+  introTimeline.to(camera.position, {
+    z: 2.8,
+    duration: 2.5,
+    onUpdate: () => {
+      const progress = (5 - camera.position.z) / 2.2;
+      const altitude = Math.floor(35786 - (progress * 35000));
+      const zoom = Math.floor(1 + (progress * 99));
+      document.getElementById('altitudeDisplay').textContent = altitude.toLocaleString() + ' KM';
+      document.getElementById('zoomLevel').textContent = zoom + 'x';
+    }
+  }, 2);
+
+  // Phase 3: Show map overlay (4-5s)
+  introTimeline.to("#mapOverlay", {
+    opacity: 1,
+    duration: 1
+  }, 4);
+
+  // Phase 4: Zoom into map (5-7s)
+  introTimeline.to("#mapOverlay img", {
+    scale: 3,
+    x: "-15%",
+    y: "10%",
+    duration: 2
+  }, 5);
+
+  // Phase 5: Blur and fade out (7-8s)
+  introTimeline.to("#mapOverlay img", {
+    filter: "blur(20px) brightness(0.3)",
+    duration: 1
+  }, 7);
+
+  introTimeline.to("#introContent", {
+    opacity: 0,
+    duration: 0.5
+  }, 7.5);
+
+  // Phase 6: Complete transition to sequence (8s)
+  introTimeline.to("#introSection", {
+    opacity: 0,
+    duration: 1,
+    onComplete: () => {
+      document.getElementById('introSection').style.display = 'none';
+    }
+  }, 8);
+
+  ///////////////////////////////////////////////////////////
+  // IMAGE SEQUENCE ANIMATION
+  ///////////////////////////////////////////////////////////
+  const frameCount = 240;
+  const images = [];
+  const sequenceImg = document.getElementById("sequence");
+
+  // Preload images
+  for (let i = 1; i <= frameCount; i++) {
+    const num = String(i).padStart(3, '0');
+    const img = new Image();
+    img.src = `images/sequence/ezgif-frame-${num}.jpg`;
+    images.push(img);
+  }
+
+  // Sequence scroll animation
+  ScrollTrigger.create({
+    trigger: "#sequenceSection",
+    start: "top top",
+    end: "+=5000",
+    scrub: true,
+    pin: true,
+    onUpdate: (self) => {
+      const frame = Math.min(frameCount - 1, Math.floor(self.progress * frameCount));
+      if (images[frame] && images[frame].complete) {
+        sequenceImg.src = images[frame].src;
+      }
+    }
+  });
+
+  ///////////////////////////////////////////////////////////
+  // HERO TITLE ANIMATION
+  ///////////////////////////////////////////////////////////
+  gsap.to("#heroTitle", {
+    scale: 0.5,
+    y: -150,
+    opacity: 0.8,
+    scrollTrigger: {
+      trigger: "#sequenceSection",
+      start: "top top",
+      end: "2000 top",
+      scrub: true
+    }
+  });
+
+  gsap.to("#heroSub", {
+    opacity: 0,
+    y: 50,
+    scrollTrigger: {
+      trigger: "#sequenceSection",
+      start: "top top",
+      end: "1000 top",
+      scrub: true
+    }
+  });
+
+  gsap.to("#statsGrid", {
+    opacity: 0,
+    y: 100,
+    scrollTrigger: {
+      trigger: "#sequenceSection",
+      start: "top top",
+      end: "1500 top",
+      scrub: true
+    }
+  });
+
+  ///////////////////////////////////////////////////////////
+  // SECTION REVEAL ANIMATIONS
+  ///////////////////////////////////////////////////////////
+  gsap.utils.toArray("section").forEach((section, index) => {
+    if (index > 1) { // Skip intro sections
+      const elements = section.querySelectorAll("h3, h4, p, .glass-card, .hud-line");
+      
+      gsap.from(elements, {
+        opacity: 0,
+        y: 60,
+        duration: 1,
+        stagger: 0.15,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 75%",
+          toggleActions: "play none none reverse"
+        }
+      });
+    }
+  });
+
+  ///////////////////////////////////////////////////////////
+  // PARALLAX EFFECTS
+  ///////////////////////////////////////////////////////////
+  gsap.utils.toArray(".glass-card").forEach((card) => {
+    gsap.to(card, {
+      y: -30,
+      scrollTrigger: {
+        trigger: card,
+        start: "top bottom",
+        end: "bottom top",
+        scrub: 1
+      }
+    });
+  });
+
+  ///////////////////////////////////////////////////////////
+  // PARTICLES EFFECT (Simple)
+  ///////////////////////////////////////////////////////////
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.style.position = 'absolute';
+    particle.style.width = '2px';
+    particle.style.height = '2px';
+    particle.style.background = '#00eaff';
+    particle.style.borderRadius = '50%';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = Math.random() * 100 + '%';
+    particle.style.opacity = Math.random() * 0.5;
+    particle.style.animation = `float ${3 + Math.random() * 3}s ease-in-out infinite`;
+    particlesContainer.appendChild(particle);
+  }
+
+  console.log("🚀 KKN 5 Sragen Tengah - System Initialized");
+});
+</script>
+
+</body>
+</html>
